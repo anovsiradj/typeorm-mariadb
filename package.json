@@ -5,17 +5,16 @@
   "type": "module",
   "license": "MIT",
   "author": "Jeemce <opensource@jeemce.dev>",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "files": [
-    "dist"
+    "*.ts"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "test": "pnpm run build && pnpm run test:types && node tests/e2e/mysql.test.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "pnpm run typecheck && pnpm run test:types && tsx tests/e2e/mysql.test.mjs",
     "test:types": "tsc -p tests/types/tsconfig.json",
-    "test:e2e": "pnpm run build && node tests/e2e/mysql.test.mjs",
-    "prepack": "pnpm run build",
+    "test:e2e": "tsx tests/e2e/mysql.test.mjs",
     "publish:package": "pnpm publish --no-git-checks"
   },
   "keywords": [
@@ -30,16 +29,18 @@
   },
   "peerDependencies": {
     "mariadb": "^3.0.0",
+    "tsx": "^4.0.0",
     "typeorm": "^1.1.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "mariadb": "^3.5.5",
+    "tsx": "^4.23.15",
     "typeorm": "^1.1.2",
     "typescript": "^5.8.0"
   },
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24.11.0"
+    "node": ">=24.11.0"
   },
   "sideEffects": false
 }

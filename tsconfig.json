@@ -4,17 +4,14 @@
     "lib": ["ES2022"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "inlineSources": true,
-    "outDir": "dist",
-    "rootDir": ".",
     "strict": true,
+    "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "types": ["node"]
   },
   "include": ["*.ts"],
-  "exclude": ["tests", "dist"]
+  "exclude": ["tests"]
 }

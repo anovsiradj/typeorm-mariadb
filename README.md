@@ -19,10 +19,19 @@ Package ini menyediakan driver TypeORM dan query runner di atas official connect
 
 ## Install
 
-`mariadb` (`^3.0.0`) dan `typeorm` (`^1.1.2`) adalah peer dependency. Package membutuhkan Node.js `^20.19.0`, `^22.13.0`, atau `>=24.11.0`, sesuai engine requirement TypeORM:
+`mariadb` (`^3.0.0`) dan `typeorm` (`^1.1.2`) adalah peer dependency; `tsx` (`^4.0.0`) adalah peer loader. Package membutuhkan Node.js `>=24.11.0`. Node.js tidak menjalankan file `.ts` di bawah `node_modules`, jadi gunakan `tsx` sebagai loader:
 
 ```sh
 pnpm add @jeemce/typeorm-mariadb mariadb typeorm
+pnpm add --save-dev tsx
+```
+
+Jalankan aplikasi melalui loader:
+
+```sh
+tsx app.ts
+# atau
+node --import=tsx app.js
 ```
 
 Gunakan rilis patched terbaru `mariadb` (3.5.5+ saat paket ini dibuat). Peer range `^3.0.0` menyatakan kompatibilitas API, bukan security floor; rilis lama dalam range tersebut memiliki advisory keamanan.
@@ -44,9 +53,20 @@ export { normalizeResult, normalizeValue } from '@jeemce/typeorm-mariadb';
 
 Import module individual secara langsung:
 
-- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorDriver.js`
-- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorQueryRunner.js`
-- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorDataSource.js`
+- `@jeemce/typeorm-mariadb/MariaDbConnectorDriver.ts`
+- `@jeemce/typeorm-mariadb/MariaDbConnectorQueryRunner.ts`
+- `@jeemce/typeorm-mariadb/MariaDbConnectorDataSource.ts`
+
+Consumer TypeScript perlu mengizinkan import berekstensi `.ts`:
+
+```json
+{
+	"compilerOptions": {
+		"allowImportingTsExtensions": true,
+		"rewriteRelativeImportExtensions": true
+	}
+}
+```
 
 ## Pemakaian
 
@@ -139,7 +159,6 @@ Entity tetap menentukan tipe final kolomnya. Contohnya, generated bigint primary
 ```sh
 pnpm install
 cp .env.example .env
-pnpm run build
 pnpm test
 ```
 
@@ -153,15 +172,11 @@ pnpm test
 
 Test membuat tabel dengan nama unik dan membersihkannya setelah selesai. Cakupannya meliputi driver installation, normalization, repository CRUD, pagination, QueryBuilder, transaction commit/rollback, streaming, duplicate-key error mapping, raw query, caller-owned pool, owned pool, dan lifecycle cleanup. Test dapat dijalankan per bagian dengan `pnpm test:types` dan `pnpm test:e2e`.
 
-## Build dan Publish
+## Source dan Publish
 
-Source TypeScript berada di root package. Build menghasilkan JavaScript dan declaration files di `dist/`:
+Source TypeScript berada di root package dan dipublikasikan langsung. Tidak ada build output atau direktori `dist/`; consumer menjalankan source melalui loader `tsx`.
 
-```sh
-pnpm run build
-```
-
-Package tidak memakai export map. Field `main` dan `types` menunjuk ke entry root di `dist/`, sedangkan module individual dapat diimpor langsung dari file JavaScript dan declaration files di `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
+Package tidak memakai export map. Field `main` dan `types` menunjuk ke `index.ts`, sedangkan module individual dapat diimpor langsung dari file `.ts` di root package. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
 
 Package memakai branch `trunk` dan tidak memiliki Git remote. Karena pnpm membutuhkan remote untuk provenance dan branch check, release lokal dilakukan dengan:
 

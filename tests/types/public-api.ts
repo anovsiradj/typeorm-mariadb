@@ -8,13 +8,13 @@ import {
 	normalizeValue,
 	type MariaDbConnectorDataSourceOptions,
 	type MariaDbConnectorDriverOptions,
-} from '../../dist/index.js';
-import { MariaDbConnectorDriver as DriverSubpath } from '../../dist/MariaDbConnectorDriver.js';
-import { MariaDbConnectorQueryRunner as QueryRunnerSubpath } from '../../dist/MariaDbConnectorQueryRunner.js';
+} from '../../index.ts';
+import { MariaDbConnectorDriver as DriverSubpath } from '../../MariaDbConnectorDriver.ts';
+import { MariaDbConnectorQueryRunner as QueryRunnerSubpath } from '../../MariaDbConnectorQueryRunner.ts';
 import {
 	MariaDbConnectorDataSource as DataSourceSubpath,
 	buildMariaDbDataSource as buildDataSourceSubpath,
-} from '../../dist/MariaDbConnectorDataSource.js';
+} from '../../MariaDbConnectorDataSource.ts';
 
 const dataSourceOptions: MariaDbConnectorDataSourceOptions = {
 	type: 'mariadb',

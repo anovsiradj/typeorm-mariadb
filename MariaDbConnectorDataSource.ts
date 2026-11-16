@@ -16,7 +16,7 @@ import { DataSource } from 'typeorm';
 import type { MysqlDataSourceOptions } from 'typeorm/driver/mysql/MysqlDataSourceOptions.js';
 import mariadb from 'mariadb';
 import type { Pool, PoolConfig } from 'mariadb';
-import { MariaDbConnectorDriver } from './MariaDbConnectorDriver.js';
+import { MariaDbConnectorDriver } from './MariaDbConnectorDriver.ts';
 
 export interface MariaDbConnectorDataSourceOptions
   extends Omit<MysqlDataSourceOptions, 'type' | 'driver'> {

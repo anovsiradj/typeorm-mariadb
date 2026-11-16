@@ -15,8 +15,8 @@ import type { ReplicationMode } from 'typeorm/driver/types/ReplicationMode.js';
 import type { ReadStream } from 'typeorm/platform/PlatformTools.js';
 import { Transform, type Readable } from 'node:stream';
 import type { PoolConnection } from 'mariadb';
-import type { MariaDbConnectorDriver } from './MariaDbConnectorDriver.js';
-import { normalizeResult, normalizeValue } from './normalize.js';
+import type { MariaDbConnectorDriver } from './MariaDbConnectorDriver.ts';
+import { normalizeResult, normalizeValue } from './normalize.ts';
 
 /** Connection shape the mysql2-oriented base query runner expects. */
 interface QueryRunnerConnection {
