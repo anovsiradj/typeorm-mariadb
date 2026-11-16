@@ -32,14 +32,16 @@
   "files": [
     "dist",
     "*.ts",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "pnpm run test:types && pnpm run test:e2e",
     "test:types": "tsc -p tests/types/tsconfig.json",
     "test:e2e": "pnpm run build && node tests/e2e/mysql.test.mjs",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "publish:package": "pnpm publish --no-git-checks"
   },
   "keywords": [
     "typeorm",
@@ -48,6 +50,9 @@
     "orm",
     "mariadb-connector-nodejs"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "mariadb": "^3.0.0",
     "typeorm": "^1.1.2"

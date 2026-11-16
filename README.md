@@ -163,6 +163,14 @@ pnpm run build
 
 `package.json` exports menunjuk ke JavaScript dan declaration files di `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
 
+Package memakai branch `trunk` dan tidak memiliki Git remote. Karena pnpm membutuhkan remote untuk provenance dan branch check, release lokal dilakukan dengan:
+
+```sh
+pnpm run publish:package
+```
+
+Script tersebut memakai `pnpm publish --no-git-checks`; tambahkan registry authentication sebelum eksekusi. Package ini menggunakan MIT License.
+
 ## Batasan
 
 - Replikasi belum didukung; `obtainSlaveConnection()` memakai pool yang sama dengan master.

@@ -7,3 +7,4 @@
 - Keep public TypeScript declaration tests and MySQL E2E tests passing.
 - The package requires the TypeORM 1.1.2+ API and its matching Node.js engine range.
 - Run `pnpm run build` before publishing package changes.
+- Keep the MIT license included in the published artifact.
