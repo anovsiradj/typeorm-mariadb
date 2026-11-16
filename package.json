@@ -1,0 +1,64 @@
+{
+  "name": "@jeemce/typeorm-mariadb",
+  "version": "0.1.0",
+  "description": "TypeORM 1.x driver for the official MariaDB connector",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jeemce <opensource@jeemce.dev>",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./driver": {
+      "types": "./dist/driver.d.ts",
+      "import": "./dist/driver.js",
+      "default": "./dist/driver.js"
+    },
+    "./query-runner": {
+      "types": "./dist/query-runner.d.ts",
+      "import": "./dist/query-runner.js",
+      "default": "./dist/query-runner.js"
+    },
+    "./data-source": {
+      "types": "./dist/data-source.d.ts",
+      "import": "./dist/data-source.js",
+      "default": "./dist/data-source.js"
+    }
+  },
+  "files": [
+    "dist",
+    "*.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "pnpm run test:e2e",
+    "test:e2e": "pnpm run build && node tests/e2e/mysql.test.mjs",
+    "prepack": "pnpm run build"
+  },
+  "keywords": [
+    "typeorm",
+    "mariadb",
+    "driver",
+    "orm",
+    "mariadb-connector-nodejs"
+  ],
+  "peerDependencies": {
+    "mariadb": "^3.0.0",
+    "typeorm": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "mariadb": "^3.5.5",
+    "typeorm": "^1.1.2",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "sideEffects": false
+}
