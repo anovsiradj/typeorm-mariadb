@@ -164,12 +164,11 @@ export class MariaDbConnectorDriver extends MysqlDriver {
       throw new TypeORMError('Connection is not established with MariaDB database');
     }
     const connection = await pool.getConnection();
-    // Keep the base class' "never let a connection error crash the process" guard.
-    if (connection.listeners('error').length === 0) {
-      connection.on('error', (error) =>
-        this.dataSource.logger.log('warn', `MariaDB connection raised an error. ${error}`),
-      );
-    }
+    // mariadb 3.0.x exposes `on()` but not EventEmitter#listeners(), so the
+    // listener check used by newer connector releases cannot be used here.
+    connection.on('error', (error) =>
+      this.dataSource.logger.log('warn', `MariaDB connection raised an error. ${error}`),
+    );
     return connection;
   }
 

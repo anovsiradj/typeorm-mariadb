@@ -19,11 +19,13 @@ Package ini menyediakan driver TypeORM dan query runner di atas official connect
 
 ## Install
 
-`mariadb` dan `typeorm` adalah peer dependency:
+`mariadb` (`^3.0.0`) dan `typeorm` (`^1.1.2`) adalah peer dependency. Package membutuhkan Node.js `^20.19.0`, `^22.13.0`, atau `>=24.11.0`, sesuai engine requirement TypeORM:
 
 ```sh
 pnpm add @jeemce/typeorm-mariadb mariadb typeorm
 ```
+
+Gunakan rilis patched terbaru `mariadb` (3.5.5+ saat paket ini dibuat). Peer range `^3.0.0` menyatakan kompatibilitas API, bukan security floor; rilis lama dalam range tersebut memiliki advisory keamanan.
 
 ## Public API
 
@@ -149,7 +151,7 @@ pnpm test
 - `DB_PASSWORD` atau `DB_PASS`
 - `DB_NAME` atau `DB_DATABASE`
 
-Test membuat tabel dengan nama unik dan membersihkannya setelah selesai. E2E dapat dijalankan langsung dengan `pnpm test:e2e`.
+Test membuat tabel dengan nama unik dan membersihkannya setelah selesai. Cakupannya meliputi driver installation, normalization, repository CRUD, pagination, QueryBuilder, transaction commit/rollback, streaming, duplicate-key error mapping, raw query, caller-owned pool, owned pool, dan lifecycle cleanup. Test dapat dijalankan per bagian dengan `pnpm test:types` dan `pnpm test:e2e`.
 
 ## Build dan Publish
 
@@ -159,7 +161,7 @@ Source TypeScript berada di root package. Build menghasilkan JavaScript dan decl
 pnpm run build
 ```
 
-`package.json` exports hanya menunjuk ke `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js biasa.
+`package.json` exports menunjuk ke JavaScript dan declaration files di `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
 
 ## Batasan
 

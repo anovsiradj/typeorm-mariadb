@@ -36,7 +36,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "pnpm run test:e2e",
+    "test": "pnpm run test:types && pnpm run test:e2e",
+    "test:types": "tsc -p tests/types/tsconfig.json",
     "test:e2e": "pnpm run build && node tests/e2e/mysql.test.mjs",
     "prepack": "pnpm run build"
   },
@@ -49,7 +50,7 @@
   ],
   "peerDependencies": {
     "mariadb": "^3.0.0",
-    "typeorm": "^1.0.0"
+    "typeorm": "^1.1.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -58,7 +59,7 @@
     "typescript": "^5.8.0"
   },
   "engines": {
-    "node": ">=20.12.0"
+    "node": "^20.19.0 || ^22.13.0 || >=24.11.0"
   },
   "sideEffects": false
 }
