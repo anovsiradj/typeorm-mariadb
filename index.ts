@@ -42,13 +42,13 @@
  * ```
  */
 
-export { MariaDbConnectorDriver } from './driver.ts';
-export type { MariaDbConnectorDriverOptions } from './driver.ts';
-export { MariaDbConnectorQueryRunner } from './query-runner.ts';
+export { MariaDbConnectorDriver } from './MariaDbConnectorDriver.js';
+export type { MariaDbConnectorDriverOptions } from './MariaDbConnectorDriver.js';
+export { MariaDbConnectorQueryRunner } from './MariaDbConnectorQueryRunner.js';
 export {
   MariaDbConnectorDataSource,
   buildMariaDbDataSource,
   createMariaDbDataSource,
-} from './data-source.ts';
-export type { MariaDbConnectorDataSourceOptions } from './data-source.ts';
-export { normalizeResult, normalizeValue } from './normalize.ts';
+} from './MariaDbConnectorDataSource.js';
+export type { MariaDbConnectorDataSourceOptions } from './MariaDbConnectorDataSource.js';
+export { normalizeResult, normalizeValue } from './normalize.js';

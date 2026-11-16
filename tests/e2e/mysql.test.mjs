@@ -10,7 +10,7 @@ import {
 	createMariaDbDataSource,
 	normalizeResult,
 	normalizeValue,
-} from '@jeemce/typeorm-mariadb';
+} from '../../dist/index.js';
 
 const packageRoot = fileURLToPath(new URL('../../', import.meta.url));
 const envPath = path.join(packageRoot, '.env');

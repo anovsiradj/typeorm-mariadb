@@ -8,13 +8,13 @@ import {
 	normalizeValue,
 	type MariaDbConnectorDataSourceOptions,
 	type MariaDbConnectorDriverOptions,
-} from '@jeemce/typeorm-mariadb';
-import { MariaDbConnectorDriver as DriverSubpath } from '@jeemce/typeorm-mariadb/driver';
-import { MariaDbConnectorQueryRunner as QueryRunnerSubpath } from '@jeemce/typeorm-mariadb/query-runner';
+} from '../../dist/index.js';
+import { MariaDbConnectorDriver as DriverSubpath } from '../../dist/MariaDbConnectorDriver.js';
+import { MariaDbConnectorQueryRunner as QueryRunnerSubpath } from '../../dist/MariaDbConnectorQueryRunner.js';
 import {
 	MariaDbConnectorDataSource as DataSourceSubpath,
 	buildMariaDbDataSource as buildDataSourceSubpath,
-} from '@jeemce/typeorm-mariadb/data-source';
+} from '../../dist/MariaDbConnectorDataSource.js';
 
 const dataSourceOptions: MariaDbConnectorDataSourceOptions = {
 	type: 'mariadb',

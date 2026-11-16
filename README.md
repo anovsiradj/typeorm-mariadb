@@ -42,11 +42,11 @@ export {
 export { normalizeResult, normalizeValue } from '@jeemce/typeorm-mariadb';
 ```
 
-Subpath exports:
+Import module individual secara langsung:
 
-- `@jeemce/typeorm-mariadb/driver`
-- `@jeemce/typeorm-mariadb/query-runner`
-- `@jeemce/typeorm-mariadb/data-source`
+- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorDriver.js`
+- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorQueryRunner.js`
+- `@jeemce/typeorm-mariadb/dist/MariaDbConnectorDataSource.js`
 
 ## Pemakaian
 
@@ -107,9 +107,9 @@ Opsi mysql2-specific milik TypeORM (`supportBigNumbers`, `bigNumberStrings`, `da
 
 | File | Isi |
 | --- | --- |
-| `driver.ts` | `MariaDbConnectorDriver extends MysqlDriver` — pool, connection, version, dan capability MariaDB. |
-| `query-runner.ts` | `MariaDbConnectorQueryRunner extends MysqlQueryRunner` — query dan streaming di atas official connector. |
-| `data-source.ts` | `MariaDbConnectorDataSource extends DataSource` — memasang driver MariaDB. |
+| `MariaDbConnectorDriver.ts` | `MariaDbConnectorDriver extends MysqlDriver` — pool, connection, version, dan capability MariaDB. |
+| `MariaDbConnectorQueryRunner.ts` | `MariaDbConnectorQueryRunner extends MysqlQueryRunner` — query dan streaming di atas official connector. |
+| `MariaDbConnectorDataSource.ts` | `MariaDbConnectorDataSource extends DataSource` — memasang driver MariaDB. |
 | `normalize.ts` | Normalisasi hasil query. |
 
 `MariaDbConnectorDataSource` menukar driver setelah constructor `DataSource` selesai. TypeORM membaca `this.driver` secara lazy, sehingga `EntityManager`, `Repository`, dan `QueryBuilder` memakai driver MariaDB.
@@ -161,7 +161,7 @@ Source TypeScript berada di root package. Build menghasilkan JavaScript dan decl
 pnpm run build
 ```
 
-`package.json` exports menunjuk ke JavaScript dan declaration files di `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
+Package tidak memakai export map. Field `main` dan `types` menunjuk ke entry root di `dist/`, sedangkan module individual dapat diimpor langsung dari file JavaScript dan declaration files di `dist/`. Jalankan `pnpm pack` atau publish workflow untuk menghasilkan package tarball yang siap dipakai consumer Node.js dan TypeScript.
 
 Package memakai branch `trunk` dan tidak memiliki Git remote. Karena pnpm membutuhkan remote untuk provenance dan branch check, release lokal dilakukan dengan:
 

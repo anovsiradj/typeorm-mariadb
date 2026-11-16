@@ -7,37 +7,12 @@
   "author": "Jeemce <opensource@jeemce.dev>",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
-    },
-    "./driver": {
-      "types": "./dist/driver.d.ts",
-      "import": "./dist/driver.js",
-      "default": "./dist/driver.js"
-    },
-    "./query-runner": {
-      "types": "./dist/query-runner.d.ts",
-      "import": "./dist/query-runner.js",
-      "default": "./dist/query-runner.js"
-    },
-    "./data-source": {
-      "types": "./dist/data-source.d.ts",
-      "import": "./dist/data-source.js",
-      "default": "./dist/data-source.js"
-    }
-  },
   "files": [
-    "dist",
-    "*.ts",
-    "README.md",
-    "LICENSE"
+    "dist"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "pnpm run test:types && pnpm run test:e2e",
+    "test": "pnpm run build && pnpm run test:types && node tests/e2e/mysql.test.mjs",
     "test:types": "tsc -p tests/types/tsconfig.json",
     "test:e2e": "pnpm run build && node tests/e2e/mysql.test.mjs",
     "prepack": "pnpm run build",

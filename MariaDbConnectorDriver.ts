@@ -22,7 +22,7 @@ import type { MysqlDataSourceOptions } from 'typeorm/driver/mysql/MysqlDataSourc
 import type { ReplicationMode } from 'typeorm/driver/types/ReplicationMode.js';
 import mariadb from 'mariadb';
 import type { Pool, PoolConfig, PoolConnection } from 'mariadb';
-import { MariaDbConnectorQueryRunner } from './query-runner.ts';
+import { MariaDbConnectorQueryRunner } from './MariaDbConnectorQueryRunner.js';
 
 export interface MariaDbConnectorDriverOptions {
   /** Reuse an existing mariadb pool (e.g. the app's shared pool). Never closed by this driver. */
